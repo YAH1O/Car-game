@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Car Racing Game</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: #222;
+      overflow: hidden;
+    }
+
+    .game {
+      width: 400px;
+      height: 100vh;
+      background: #555;
+      margin: auto;
+      position: relative;
+      overflow: hidden;
+      border-left: 4px solid white;
+      border-right: 4px solid white;
+    }
+
+    .road-line {
+      position: absolute;
+      width: 10px;
+      height: 100%;
+      left: 195px;
+      background: repeating-linear-gradient(
+        white 0px,
+        white 20px,
+        transparent 20px,
+        transparent 40px
+      );
+      animation: moveRoad 0.5s linear infinite;
+    }
+
+    @keyframes moveRoad {
+      from { background-position-y: 0; }
+      to { background-position-y: 40px; }
+    }
+
+    #car {
+      width: 50px;
+      height: 100px;
+      background: red;
+      position: absolute;
+      bottom: 20px;
+      left: 175px;
+      border-radius: 10px;
+    }
+
+    #enemy {
+      width: 50px;
+      height: 100px;
+      background: blue;
+      position: absolute;
+      top: -120px;
+      left: 100px;
+      border-radius: 10px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="game">
+  <div class="road-line"></div>
+  <div id="car"></div>
+  <div id="enemy"></div>
+</div>
+
+<script>
+let car = document.getElementById("car");
+let enemy = document.getElementById("enemy");
+
+let carLeft = 175;
+let enemyTop = -120;
+let enemyLeft = Math.floor(Math.random() * 350);
+
+document.addEventListener("keydown", (e) => {
+
+  if(e.key === "ArrowLeft" && carLeft > 0){
+    carLeft -= 25;
+  }
+
+  if(e.key === "ArrowRight" && carLeft < 350){
+    carLeft += 25;
+  }
+
+  car.style.left = carLeft + "px";
+});
+
+function gameLoop(){
+  enemyTop += 6;
+
+  if(enemyTop > 1000){
+    enemyTop = -120;
+    enemyLeft = Math.floor(Math.random() * 350);
+    enemy.style.left = enemyLeft + "px";
+  }
+
+  enemy.style.top = enemyTop + "px";
+
+  // collision
+  if(
+    enemyTop > 800 &&
+    Math.abs(carLeft - enemyLeft) < 50
+  ){
+    alert("Game Over!");
+    location.reload();
+  }
+
+  requestAnimationFrame(gameLoop);
+}
+
+gameLoop();
+</script>
+
+</body>
+</html>
